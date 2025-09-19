@@ -7,8 +7,8 @@ class ExecutionEngine:
         self.engine = TextStorageEngine()
 
     def execute(self, plan: QueryPlan) -> ResultSet:
-        if plan.statement_type == "CREATE":
-            return self.engine.create_table(plan.table_name, plan.columns)
+        if plan.statement_type == "CREATE_TABLE":
+            return self.engine.create_table(plan)
         elif plan.statement_type == "INSERT":
             return self.engine.insert(plan.table_name, plan.values)
         elif plan.statement_type == "SELECT":

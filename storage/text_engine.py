@@ -1,18 +1,19 @@
+
 import os
 import json
 from storage.base import StorageEngine
 from models.table_schema import TableSchema
 from models.result_set import ResultSet
+from plan.query_plan import QueryPlan
 
 DATA_DIR = "./data"
 
+
 class TextStorageEngine(StorageEngine):
-    def create_table(self, query: str) -> ResultSet:
-        # This is a simplified example parser, just for demo
-        # CREATE TABLE employees (id INT, name TEXT)
-        table_name = query.split()[2]
-        columns = query.split("(")[1].split(")")[0].split(",")
-        cols = [col.strip().split() for col in columns]
+    def create_table(self, plan: QueryPlan) -> ResultSet:
+        # plan: QueryPlan object with table_name and columns
+        table_name = plan.table_name
+        cols = plan.columns
         schema = TableSchema(table_name, cols)
 
         os.makedirs(os.path.join(DATA_DIR, table_name), exist_ok=True)

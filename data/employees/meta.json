@@ -1,0 +1,1 @@
+{"table_name": "employees", "columns": [["id", "INT"], ["name", "TEXT"], ["salary", "FLOAT"]]}
